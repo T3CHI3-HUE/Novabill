@@ -32,6 +32,22 @@ html {
   color: #ffffff !important;
 }
 
+/* Items table - shrink to fit within the mobile editor container */
+#items-table {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Items table - allow horizontal scroll on mobile since it has 6 columns */
+#editor-view .overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+#editor-view #items-table {
+  min-width: 0;
+  width: 100%;
+}
+
 /* Toast animation */
 @keyframes slideIn {
   from {
@@ -93,12 +109,6 @@ html {
    MOBILE OPTIMIZATIONS
    ============================================================ */
 
-/* Prevent horizontal overflow on mobile */
-html, body {
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-}
-
 /* Better touch targets on mobile */
 @media (max-width: 640px) {
   /* Invoice preview header - stack content on mobile */
@@ -157,8 +167,9 @@ html, body {
   }
 
   #editor-view #items-table {
-    /* Allow the table to shrink to fit mobile screens */
-    min-width: 400px;
+    /* Allow the table to shrink to fit within the mobile editor container */
+    min-width: 0;
+    width: 100%;
   }
 
   /* Totals box - stack discount/shipping rows nicely on small screens */
@@ -170,33 +181,28 @@ html, body {
   #editor-view .flex.flex-wrap.gap-3 > button {
     flex: 1 1 100%;
   }
+}
 
-  /* Hide "New Invoice" text on very small screens, keep + */
-  @media (max-width: 360px) {
-    #new-invoice-top-btn {
-      padding-left: 0.625rem;
-      padding-right: 0.625rem;
-    }
-    #new-invoice-top-btn span.text-lg {
-      margin-right: 0.25rem;
-    }
+/* Very small screens - refine tiny UI elements */
+@media (max-width: 360px) {
+  #new-invoice-top-btn {
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
   }
-
-  /* Topbar avatar - keep visible */
-  #topbar-avatar {
-    width: 2rem;
-    height: 2rem;
-    font-size: 0.75rem;
+  #new-invoice-top-btn span.text-lg {
+    margin-right: 0.25rem;
   }
+}
 
-  /* Client modal - grid 1 column on very small screens */
-  @media (max-width: 380px) {
-    #client-modal .grid-cols-2 {
-      grid-template-columns: 1fr;
-    }
+/* Very small screens - client modal as single column */
+@media (max-width: 380px) {
+  #client-modal .grid-cols-2 {
+    grid-template-columns: 1fr;
   }
+}
 
-  /* Preview modal buttons - compact on mobile */
+/* Preview modal compact styles */
+@media (max-width: 640px) {
   #preview-modal .p-4.border-b .flex.items-center.gap-2 {
     gap: 0.25rem;
   }
@@ -206,13 +212,17 @@ html, body {
     padding-right: 0.5rem;
     font-size: 0.75rem;
   }
+}
 
-  /* Settings save button full width on mobile */
+/* Settings save button full width on mobile */
+@media (max-width: 640px) {
   #settings-view .flex.justify-end > button {
     width: 100%;
   }
+}
 
-  /* Clients view header - stack on mobile */
+/* Clients view header - stack on mobile */
+@media (max-width: 640px) {
   #clients-view > .flex:first-child {
     flex-direction: column;
     align-items: flex-start;
@@ -223,8 +233,10 @@ html, body {
     width: 100%;
     justify-content: center;
   }
+}
 
-  /* Improve invoice table on mobile - card style with edge spacing */
+/* Improve invoice table on mobile - card style with edge spacing */
+@media (max-width: 640px) {
   #invoices-view {
     padding: 0.5rem 0.75rem;
   }
@@ -297,5 +309,127 @@ html, body {
   #invoices-table-body .flex.items-center.justify-end {
     justify-content: flex-start;
     margin-top: 0.25rem;
+  }
+}
+
+/* ============================================================
+   INVOICE ITEMS TABLE - LONG DESCRIPTION SUPPORT
+   ============================================================ */
+
+/* Editor items table - allow rows to expand with wrapped descriptions */
+#items-table {
+  table-layout: auto;
+  min-width: 0;
+  width: 100%;
+}
+
+#items-table th,
+#items-table td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  min-width: 0;
+}
+
+/* Alternating row backgrounds for readability */
+#items-table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+/* Preview invoice table */
+#preview-content table {
+  table-layout: auto;
+  min-width: 0;
+  width: 100%;
+}
+
+#preview-content table th,
+#preview-content table td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  min-width: 0;
+}
+
+/* Preview modal - allow content to expand naturally, no clipping */
+#preview-modal > .relative {
+  overflow: visible;
+}
+
+#preview-content {
+  overflow: visible;
+  height: auto;
+  max-height: none;
+}
+
+/* Mobile invoice table optimization */
+@media (max-width: 640px) {
+  #items-table,
+  #preview-content table {
+    font-size: 14px;
+  }
+
+  #items-table th,
+  #items-table td,
+  #preview-content table th,
+  #preview-content table td {
+    padding: 0.5rem 0.25rem;
+    font-size: 14px;
+  }
+}
+
+/* Print styles - ensure invoice prints correctly without clipping */
+@media print {
+  body {
+    background: white;
+    padding: 0;
+    margin: 0;
+  }
+
+  .view-section,
+  #toast-container,
+  #auth-view {
+    display: none !important;
+  }
+
+  #preview-modal {
+    display: block !important;
+    position: static !important;
+  }
+
+  #preview-modal > .relative {
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #preview-modal > .absolute.inset-0 {
+    display: none !important;
+  }
+
+  #preview-modal .p-4.border-b {
+    display: none !important;
+  }
+
+  #preview-content {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  #preview-content table,
+  #preview-content tr {
+    page-break-inside: auto;
+  }
+
+  #preview-content tr {
+    page-break-inside: avoid;
   }
 }

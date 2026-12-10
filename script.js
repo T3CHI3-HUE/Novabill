@@ -697,22 +697,22 @@ function addItemRow(item = {}) {
   const tr = document.createElement('tr');
   tr.className = 'border-t border-gray-100';
   tr.innerHTML = `
-    <td class="px-3 py-2">
-      <input type="text" class="item-desc w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" placeholder="Description of item or service" value="${escapeAttr(item.description || '')}">
+    <td class="px-3 min-w-[180px]">
+      <input type="text" class="item-desc w-full px-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" placeholder="Description of item or service" value="${escapeAttr(item.description || '')}" style="overflow-wrap:anywhere; word-break:normal;">
     </td>
-    <td class="px-3 py-2">
-      <input type="number" class="item-qty w-full px-2 py-2 border border-gray-300 rounded-lg text-sm text-center focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" min="0" step="1" value="${item.quantity || 1}">
+    <td class="px-3">
+      <input type="number" class="item-qty w-full px-2 border border-gray-300 rounded-lg text-sm text-center focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" min="0" step="1" value="${item.quantity || 1}">
     </td>
-    <td class="px-3 py-2">
-      <input type="number" class="item-price w-full px-2 py-2 border border-gray-300 rounded-lg text-sm text-right focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" min="0" step="0.01" value="${item.unitPrice || 0}">
+    <td class="px-3">
+      <input type="number" class="item-price w-full px-2 border border-gray-300 rounded-lg text-sm text-right focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" min="0" step="0.01" value="${item.unitPrice || 0}">
     </td>
-    <td class="px-3 py-2">
-      <input type="number" class="item-tax w-full px-2 py-2 border border-gray-300 rounded-lg text-sm text-right focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" min="0" step="0.01" value="${item.taxRate || 0}">
+    <td class="px-3">
+      <input type="number" class="item-tax w-full px-2 border border-gray-300 rounded-lg text-sm text-right focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" min="0" step="0.01" value="${item.taxRate || 0}">
     </td>
-    <td class="px-3 py-2 text-right">
+    <td class="px-3 text-right">
       <span class="item-amount font-semibold text-gray-900 text-sm">$0.00</span>
     </td>
-    <td class="px-3 py-2 text-center">
+    <td class="px-3 text-center">
       <button onclick="this.closest('tr').remove(); calculateTotals();" class="p-1 text-gray-300 hover:text-red-500 transition" title="Remove item">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -1434,16 +1434,16 @@ function renderInvoiceHTML(inv) {
 
   const itemsRows = (inv.items || []).map(item => `
     <tr class="border-b border-gray-100">
-      <td class="p-3 text-left break-words font-medium">${escapeHtml(item.description || '')}</td>
-      <td class="p-3 text-center font-medium">${item.quantity || 0}</td>
-      <td class="p-3 text-center whitespace-nowrap font-bold text-gray-900">${formatCurrency(item.unitPrice || 0, currency)}</td>
-      <td class="p-3 text-center font-medium">${item.taxRate || 0}%</td>
-      <td class="p-3 text-center font-bold text-gray-900 whitespace-nowrap">${formatCurrency(item.total || 0, currency)}</td>
+      <td class="text-left overflow-wrap-anywhere word-break-normal align-top font-medium">${escapeHtml(item.description || '')}</td>
+      <td class="text-center align-top font-medium">${item.quantity || 0}</td>
+      <td class="text-center align-top whitespace-nowrap font-bold text-gray-900">${formatCurrency(item.unitPrice || 0, currency)}</td>
+      <td class="text-center align-top font-medium">${item.taxRate || 0}%</td>
+      <td class="text-center align-top font-bold text-gray-900 whitespace-nowrap">${formatCurrency(item.total || 0, currency)}</td>
     </tr>
   `).join('');
 
   return `
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 max-w-3xl mx-auto overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 max-w-3xl mx-auto">
       <!-- Header -->
       <div class="preview-header bg-gray-900 px-5 sm:px-8 py-5 sm:py-6 flex items-start justify-between">
         <div class="text-white">
@@ -1480,14 +1480,14 @@ function renderInvoiceHTML(inv) {
 
       <!-- Items Table (desktop only) -->
       <div class="px-4 sm:px-8 py-4 sm:py-6 overflow-x-auto hidden sm:block">
-        <table class="w-full text-sm table-fixed min-w-[480px]">
+        <table class="w-full text-sm table-auto min-w-[480px]">
           <thead>
             <tr class="bg-gray-900 text-white">
-              <th class="p-3 font-semibold text-left w-[24%]">Description</th>
-              <th class="p-3 font-semibold text-center w-[10%]">Qty</th>
-              <th class="p-3 font-semibold text-center w-[25%]">Unit Price</th>
-              <th class="p-3 font-semibold text-center w-[12%]">Tax</th>
-              <th class="p-3 font-semibold text-center w-[29%]">Amount</th>
+              <th class="font-semibold text-left min-w-[120px]">Description</th>
+              <th class="font-semibold text-center align-top w-[10%]">Qty</th>
+              <th class="font-semibold text-center align-top w-[25%]">Unit Price</th>
+              <th class="font-semibold text-center align-top w-[12%]">Tax</th>
+              <th class="font-semibold text-center align-top w-[29%]">Amount</th>
             </tr>
           </thead>
           <tbody>
@@ -1738,31 +1738,42 @@ function generatePDF() {
         textColor: [255, 255, 255],
         fontSize: 12,
         fontStyle: 'bold',
-        cellPadding: 4,
+        cellPadding: 2,
       },
       styles: {
         fontSize: 11,
-        cellPadding: 3,
+        cellPadding: 1,
         textColor: darkColor,
         overflow: 'linebreak',
         fontStyle: 'normal',
       },
       columnStyles: {
-        0: { cellWidth: 34, halign: 'left' },
-        1: { cellWidth: 16, halign: 'center' },
-        2: { cellWidth: 54, halign: 'center', fontStyle: 'bold' },
-        3: { cellWidth: 20, halign: 'center' },
-        4: { cellWidth: 58, halign: 'center', fontStyle: 'bold' },
+        0: { cellWidth: 55, halign: 'left' },
+        1: { cellWidth: 12, halign: 'center' },
+        2: { cellWidth: 45, halign: 'center', fontStyle: 'bold' },
+        3: { cellWidth: 15, halign: 'center' },
+        4: { cellWidth: 45, halign: 'center', fontStyle: 'bold' },
       },
       margin: { left: 14, right: 14 },
+      pageBreak: 'auto',
+      rowPageBreak: true,
     });
 
     // Totals
+    const pageHeight = doc.internal.pageSize.height || 297;
+    const bottomMargin = 40;
     let totalY = doc.lastAutoTable.finalY + 10;
     const rightX = 196;
 
     // Totals box on dark background - sized to fit all rows incl. larger Total font
     const totalsBoxHeight = 34 + (invoiceData.discountAmount > 0 ? 8 : 0) + (invoiceData.shippingCost > 0 ? 8 : 0);
+
+    // If totals block won't fit on current page, start a new page so Total stays visible
+    if (totalY + totalsBoxHeight > pageHeight - bottomMargin) {
+      doc.addPage();
+      totalY = 30;
+    }
+
     doc.setFillColor(...darkColor);
     doc.roundedRect(120, totalY - 8, 76, totalsBoxHeight, 3, 3, 'F');
 
@@ -1815,6 +1826,18 @@ function generatePDF() {
 
     // Notes and Terms
     let notesY = totalY + 15;
+    let notesLines = [];
+    if (invoiceData.notes) {
+      notesLines = doc.splitTextToSize(invoiceData.notes, 182);
+      const notesNeeded = 10 + notesLines.length * 4 + 8;
+
+      // If notes won't fit on current page, start a new page
+      if (notesY + notesNeeded > pageHeight - bottomMargin) {
+        doc.addPage();
+        notesY = 30;
+      }
+    }
+
     if (invoiceData.notes) {
       doc.setTextColor(...grayColor);
       doc.setFontSize(10);
@@ -1824,7 +1847,6 @@ function generatePDF() {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(11);
       doc.setTextColor(...darkColor);
-      const notesLines = doc.splitTextToSize(invoiceData.notes, 182);
       doc.text(notesLines, 14, notesY);
       notesY += notesLines.length * 4 + 5;
     }
@@ -1846,23 +1868,29 @@ function generatePDF() {
     const footerContentLines = accountLines.length + 1; // account holder + each account line
     const footerHeight = Math.max(38, 18 + footerContentLines * 5 + 6);
 
-    const pageHeight = doc.internal.pageSize.getHeight();
-    const footerY = pageHeight - footerHeight + 8;
+    // Place footer after content, check if it fits on current page
+    const contentBottomY = invoiceData.notes ? notesY : totalY + 5;
+    const footerStartY = contentBottomY + 15;
+    const footerBottomY = footerStartY + footerHeight;
 
-    // Dark footer background
+    if (footerBottomY > pageHeight - 20) {
+      doc.addPage();
+    }
+
+    // Dark footer background - positioned after content, not pinned to page bottom
     doc.setFillColor(...darkColor);
-    doc.rect(0, footerY - 8, 210, footerHeight, 'F');
+    doc.rect(0, footerStartY - 8, 210, footerHeight, 'F');
 
     doc.setTextColor(...lightTextColor);
     doc.setFontSize(9);
     doc.setFont('helvetica', 'bold');
-    doc.text('PAYMENT DETAILS', 14, footerY);
+    doc.text('PAYMENT DETAILS', 14, footerStartY);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.setTextColor(...whiteColor);
 
-    let fy = footerY + 6;
+    let fy = footerStartY + 6;
     doc.text(`Account Holder: ${accountHolder}`, 14, fy);
     fy += 5;
 
@@ -2165,31 +2193,42 @@ function buildPDF(doc, invoiceData) {
       textColor: [255, 255, 255],
       fontSize: 12,
       fontStyle: 'bold',
-      cellPadding: 4,
+      cellPadding: 2,
     },
     styles: {
       fontSize: 11,
-      cellPadding: 3,
+      cellPadding: 1,
       textColor: darkColor,
       overflow: 'linebreak',
       fontStyle: 'normal',
     },
     columnStyles: {
-      0: { cellWidth: 34, halign: 'left' },
-      1: { cellWidth: 16, halign: 'center' },
-      2: { cellWidth: 54, halign: 'center', fontStyle: 'bold' },
-      3: { cellWidth: 20, halign: 'center' },
-      4: { cellWidth: 58, halign: 'center', fontStyle: 'bold' },
+      0: { cellWidth: 55, halign: 'left' },
+      1: { cellWidth: 12, halign: 'center' },
+      2: { cellWidth: 45, halign: 'center', fontStyle: 'bold' },
+      3: { cellWidth: 15, halign: 'center' },
+      4: { cellWidth: 45, halign: 'center', fontStyle: 'bold' },
     },
     margin: { left: 14, right: 14 },
+    pageBreak: 'auto',
+    rowPageBreak: true,
   });
 
   // Totals
+  const pageHeight = doc.internal.pageSize.height || 297;
+  const bottomMargin = 40;
   let totalY = doc.lastAutoTable.finalY + 10;
   const rightX = 196;
 
   // Totals box on dark background - sized to fit all rows incl. larger Total font
   const totalsBoxHeight = 34 + (invoiceData.discountAmount > 0 ? 8 : 0) + (invoiceData.shippingCost > 0 ? 8 : 0);
+
+  // If totals block won't fit on current page, start a new page so Total stays visible
+  if (totalY + totalsBoxHeight > pageHeight - bottomMargin) {
+    doc.addPage();
+    totalY = 30;
+  }
+
   doc.setFillColor(...darkColor);
   doc.roundedRect(120, totalY - 8, 76, totalsBoxHeight, 3, 3, 'F');
 
@@ -2242,6 +2281,18 @@ function buildPDF(doc, invoiceData) {
 
   // Notes and Terms
   let notesY = totalY + 15;
+  let notesLines = [];
+  if (invoiceData.notes) {
+    notesLines = doc.splitTextToSize(invoiceData.notes, 182);
+    const notesNeeded = 10 + notesLines.length * 4 + 8;
+
+    // If notes won't fit on current page, start a new page
+    if (notesY + notesNeeded > pageHeight - bottomMargin) {
+      doc.addPage();
+      notesY = 30;
+    }
+  }
+
   if (invoiceData.notes) {
     doc.setTextColor(...grayColor);
     doc.setFontSize(10);
@@ -2251,7 +2302,6 @@ function buildPDF(doc, invoiceData) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(11);
     doc.setTextColor(...darkColor);
-    const notesLines = doc.splitTextToSize(invoiceData.notes, 182);
     doc.text(notesLines, 14, notesY);
     notesY += notesLines.length * 4 + 5;
   }
@@ -2273,23 +2323,29 @@ function buildPDF(doc, invoiceData) {
     const footerContentLines = accountLines.length + 1; // account holder + each account line
     const footerHeight = Math.max(38, 18 + footerContentLines * 5 + 6);
 
-    const pageHeight = doc.internal.pageSize.getHeight();
-    const footerY = pageHeight - footerHeight + 8;
+    // Place footer after content, check if it fits on current page
+    const contentBottomY = invoiceData.notes ? notesY : totalY + 5;
+    const footerStartY = contentBottomY + 15;
+    const footerBottomY = footerStartY + footerHeight;
 
-    // Dark footer background
+    if (footerBottomY > pageHeight - 20) {
+      doc.addPage();
+    }
+
+    // Dark footer background - positioned after content, not pinned to page bottom
     doc.setFillColor(...darkColor);
-    doc.rect(0, footerY - 8, 210, footerHeight, 'F');
+    doc.rect(0, footerStartY - 8, 210, footerHeight, 'F');
 
     doc.setTextColor(...lightTextColor);
     doc.setFontSize(9);
     doc.setFont('helvetica', 'bold');
-    doc.text('PAYMENT DETAILS', 14, footerY);
+    doc.text('PAYMENT DETAILS', 14, footerStartY);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.setTextColor(...whiteColor);
 
-    let fy = footerY + 6;
+    let fy = footerStartY + 6;
     doc.text(`Account Holder: ${accountHolder}`, 14, fy);
     fy += 5;
 
