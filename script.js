@@ -1846,19 +1846,9 @@ function generatePDF() {
     const footerContentLines = accountLines.length + 1; // account holder + each account line
     const footerHeight = Math.max(38, 18 + footerContentLines * 5 + 6);
 
-    const pageHeight = doc.internal.pageSize.getHeight();
-    const bottomMargin = 40;
-
-    // Place footer after the total line (or notes if present) with a 10mm gap
+    // Place footer after the total line (or notes if present)
     const contentBottomY = invoiceData.notes ? notesY : totalY + 5;
     let footerY = contentBottomY + 10;
-
-    // If the footer would run off the page, start a new page so totals stay visible
-    if (footerY + footerHeight > pageHeight - bottomMargin) {
-      doc.addPage();
-      const newContentBottomY = invoiceData.notes ? notesY : totalY + 5;
-      footerY = newContentBottomY + 10;
-    }
 
     // Dark footer background
     doc.setFillColor(...darkColor);
@@ -1867,7 +1857,7 @@ function generatePDF() {
     doc.setTextColor(...lightTextColor);
     doc.setFontSize(9);
     doc.setFont('helvetica', 'bold');
-    doc.text('PAYMENT DETAILS', 14, footerY)
+    doc.text('PAYMENT DETAILS', 14, footerY);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
@@ -2284,19 +2274,9 @@ function buildPDF(doc, invoiceData) {
     const footerContentLines = accountLines.length + 1; // account holder + each account line
     const footerHeight = Math.max(38, 18 + footerContentLines * 5 + 6);
 
-    const pageHeight = doc.internal.pageSize.getHeight();
-    const bottomMargin = 40;
-
-    // Place footer after the total line (or notes if present) with a 10mm gap
+    // Place footer after the total line (or notes if present)
     const contentBottomY = invoiceData.notes ? notesY : totalY + 5;
     let footerY = contentBottomY + 10;
-
-    // If the footer would run off the page, start a new page so totals stay visible
-    if (footerY + footerHeight > pageHeight - bottomMargin) {
-      doc.addPage();
-      const newContentBottomY = invoiceData.notes ? notesY : totalY + 5;
-      footerY = newContentBottomY + 10;
-    }
 
     // Dark footer background
     doc.setFillColor(...darkColor);
@@ -2305,7 +2285,7 @@ function buildPDF(doc, invoiceData) {
     doc.setTextColor(...lightTextColor);
     doc.setFontSize(9);
     doc.setFont('helvetica', 'bold');
-    doc.text('PAYMENT DETAILS', 14, footerY)
+    doc.text('PAYMENT DETAILS', 14, footerY);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
