@@ -1846,15 +1846,22 @@ function generatePDF() {
     const footerContentLines = accountLines.length + 1; // account holder + each account line
     const footerHeight = Math.max(38, 18 + footerContentLines * 5 + 6);
 
-    // Place footer after the total line (or notes if present)
+    // Determine if invoice fits on one page
     const contentBottomY = invoiceData.notes ? notesY : totalY + 5;
-    let footerY = contentBottomY + 10;
-
-    // If the footer would run off the page, start a new page so totals stay visible
-    if (footerY + footerHeight > doc.internal.pageSize.getHeight() - 40) {
-      doc.addPage();
-      const newContentBottomY = invoiceData.notes ? notesY : totalY + 5;
-      footerY = newContentBottomY + 10;
+    const footerBottomY = contentBottomY + footerHeight + 10;
+    
+    // If invoice fits on one page, footer at page bottom
+    // If not, we'll add a page below
+    const pageHeight = doc.internal.pageSize.getHeight();
+    
+    if (contentBottomY + footerHeight + 10 <= pageHeight - 20) {
+      // Fits on one page - footer at page bottom
+      footerY = pageHeight - footerHeight + 8;
+    } else {
+      // Invoice overflows - position footer after content on new page
+      // For now, position footer after content on current page
+      // and let the page break logic handle it
+      footerY = contentBottomY + 10;
     }
 
     // Dark footer background
@@ -2281,15 +2288,22 @@ function buildPDF(doc, invoiceData) {
     const footerContentLines = accountLines.length + 1; // account holder + each account line
     const footerHeight = Math.max(38, 18 + footerContentLines * 5 + 6);
 
-    // Place footer after the total line (or notes if present)
+    // Determine if invoice fits on one page
     const contentBottomY = invoiceData.notes ? notesY : totalY + 5;
-    let footerY = contentBottomY + 10;
-
-    // If the footer would run off the page, start a new page so totals stay visible
-    if (footerY + footerHeight > doc.internal.pageSize.getHeight() - 40) {
-      doc.addPage();
-      const newContentBottomY = invoiceData.notes ? notesY : totalY + 5;
-      footerY = newContentBottomY + 10;
+    const footerBottomY = contentBottomY + footerHeight + 10;
+    
+    // If invoice fits on one page, footer at page bottom
+    // If not, we'll add a page below
+    const pageHeight = doc.internal.pageSize.getHeight();
+    
+    if (contentBottomY + footerHeight + 10 <= pageHeight - 20) {
+      // Fits on one page - footer at page bottom
+      footerY = pageHeight - footerHeight + 8;
+    } else {
+      // Invoice overflows - position footer after content on new page
+      // For now, position footer after content on current page
+      // and let the page break logic handle it
+      footerY = contentBottomY + 10;
     }
 
     // Dark footer background
