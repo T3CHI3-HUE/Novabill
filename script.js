@@ -1850,6 +1850,13 @@ function generatePDF() {
     const contentBottomY = invoiceData.notes ? notesY : totalY + 5;
     let footerY = contentBottomY + 10;
 
+    // If the footer would run off the page, start a new page so totals stay visible
+    if (footerY + footerHeight > doc.internal.pageSize.getHeight() - 40) {
+      doc.addPage();
+      const newContentBottomY = invoiceData.notes ? notesY : totalY + 5;
+      footerY = newContentBottomY + 10;
+    }
+
     // Dark footer background
     doc.setFillColor(...darkColor);
     doc.rect(0, footerY - 8, 210, footerHeight, 'F');
@@ -2277,6 +2284,13 @@ function buildPDF(doc, invoiceData) {
     // Place footer after the total line (or notes if present)
     const contentBottomY = invoiceData.notes ? notesY : totalY + 5;
     let footerY = contentBottomY + 10;
+
+    // If the footer would run off the page, start a new page so totals stay visible
+    if (footerY + footerHeight > doc.internal.pageSize.getHeight() - 40) {
+      doc.addPage();
+      const newContentBottomY = invoiceData.notes ? notesY : totalY + 5;
+      footerY = newContentBottomY + 10;
+    }
 
     // Dark footer background
     doc.setFillColor(...darkColor);
